@@ -32,7 +32,7 @@ export default buildConfig({
   rateLimit: {
     max: 2000,
   },
-  editor: slateEditor({}),
+  editor: slateEditor({}) as any,
   db: mongooseAdapter({
     url: process.env.MONGODB_URL!,
   }),

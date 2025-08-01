@@ -7,6 +7,7 @@ import { getPayloadClient } from '@/get-payload'
 import { formatPrice } from '@/lib/utils'
 import { Check, Shield } from 'lucide-react'
 import Link from 'next/link'
+import type { Product } from '@/payload-types'
 import { notFound } from 'next/navigation'
 
 interface PageProps {
@@ -38,7 +39,7 @@ const Page = async ({ params }: PageProps) => {
     },
   })
 
-  const [product] = products
+  const [product] = products as unknown as Product[]
 
   if (!product) return notFound()
 
@@ -46,7 +47,7 @@ const Page = async ({ params }: PageProps) => {
     ({ value }) => value === product.category
   )?.label
 
-  const validUrls = product.images
+  const validUrls = (product.images as { image: string | { url: string } }[])
     .map(({ image }) =>
       typeof image === 'string' ? image : image.url
     )
@@ -83,14 +84,14 @@ const Page = async ({ params }: PageProps) => {
 
             <div className='mt-4'>
               <h1 className='text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl'>
-                {product.name}
+                {String(product.name)}
               </h1>
             </div>
 
             <section className='mt-4'>
               <div className='flex items-center'>
                 <p className='font-medium text-gray-900'>
-                  {formatPrice(product.price)}
+                  {formatPrice(product.price as number)}
                 </p>
 
                 <div className='ml-4 border-l text-muted-foreground border-gray-300 pl-4'>
@@ -100,7 +101,7 @@ const Page = async ({ params }: PageProps) => {
 
               <div className='mt-4 space-y-6'>
                 <p className='text-base text-muted-foreground'>
-                  {product.description}
+                  {String(product.description)}
                 </p>
               </div>
 
@@ -147,7 +148,7 @@ const Page = async ({ params }: PageProps) => {
 
       <ProductReel
         href='/products'
-        query={{ category: product.category, limit: 4 }}
+        query={{ category: product.category as string, limit: 4 }}
         title={`Similar ${label}`}
         subtitle={`Browse similar high-quality ${label} just like '${product.name}'`}
       />

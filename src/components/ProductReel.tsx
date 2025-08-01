@@ -30,8 +30,8 @@ const ProductReel = (props: ProductReelProps) => {
     )
 
   const products = queryResults?.pages.flatMap(
-    (page) => page.items
-  )
+    (page) => page.items as unknown as Product[]
+  ) as Product[]
 
   let map: (Product | null)[] = []
   if (products && products.length) {

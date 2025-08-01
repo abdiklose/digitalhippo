@@ -28,10 +28,11 @@ const syncUser: AfterChangeHook<Product> = async ({
   if (fullUser && typeof fullUser === 'object') {
     const { products } = fullUser
 
+    const productsArray = Array.isArray(products) ? products : [];
     const allIDs = [
-      ...(products?.map((product) =>
+      ...(productsArray.map((product) =>
         typeof product === 'object' ? product.id : product
-      ) || []),
+      )),
     ]
 
     const createdProductIDs = allIDs.filter(
